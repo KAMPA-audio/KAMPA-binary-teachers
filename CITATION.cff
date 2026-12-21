@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use these teachers, please cite this repository and KAMPA (see references)."
+type: software
+title: "KAMPA binary teachers"
+version: 1.0.0
+date-released: 2026-12-21
+license: PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/KAMPA-audio/KAMPA-binary-teachers"
+authors:
+  - family-names: Ahn
+    given-names: Su Jin
+  - family-names: Kim
+    given-names: Haeng Woon
+  - family-names: Park
+    given-names: Ji Su
+keywords:
+  - acoustic classification
+  - residential noise
+  - binary classifier
+  - knowledge amalgamation
+references:
+  - type: software
+    title: "KAMPA: Knowledge Amalgamation with Meta-classifier-guided Pseudo-label Assignment"
+    repository-code: "https://github.com/KAMPA-audio/KAMPA"
+    authors:
+      - family-names: Ahn
+        given-names: Su Jin
+      - family-names: Kim
+        given-names: Haeng Woon
+      - family-names: Park
+        given-names: Ji Su

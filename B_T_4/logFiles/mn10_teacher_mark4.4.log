@@ -1,0 +1,49 @@
+
+===== 2026-10-23 11:40:15 /usr/bin/python3 -u -m teacher_mn10.train_teacher --mark_version mark4.4
+[RUNTIME] python 3.13.15 · torch 2.11.0+cu130 · cuda 13.0 · device cuda · gpu NVIDIA L4 · sm 89
+[INFO] mark4.4 mn10 교사 — 자기 클래스 machine_noise 대 others
+[DATA] train: 2000클립 (자기 클래스 1000 · others 1000)
+[DATA] val: 430클립 (자기 클래스 215 · others 215)
+[DATA] 합친 val: 1935클립 (자기 클래스 215 · others 1720)
+/usr/local/lib/python3.13/dist-packages/torchvision/ops/misc.py:121: UserWarning: Don't use ConvNormActivation directly, please use Conv2dNormActivation and Conv3dNormActivation instead.
+  warnings.warn(
+[INFO] 학습 절차: Adam lr=0.0001, weight_decay=0.0001, ReduceLROnPlateau(factor=0.5, patience=3), 조기 종료 patience=10(val 손실), 저장 기준 = 합친 val AUC, SpecAugment=on, 배치 16클립, 최대 80 epoch
+[Epoch 1] Train 0.5915 (acc 0.7155) | Val 0.5977 (acc 0.6233) | 합친 val AUC 0.8709 | lr 0.0001 | 6.2s
+[SAVE] 합친 val AUC 0.8709 (val 손실 0.5977) — epoch 1 저장
+[Epoch 2] Train 0.2942 (acc 0.8775) | Val 0.3202 (acc 0.8698) | 합친 val AUC 0.9330 | lr 0.0001 | 5.3s
+[SAVE] 합친 val AUC 0.9330 (val 손실 0.3202) — epoch 2 저장
+[Epoch 3] Train 0.1777 (acc 0.9295) | Val 0.2106 (acc 0.9233) | 합친 val AUC 0.9680 | lr 0.0001 | 5.3s
+[SAVE] 합친 val AUC 0.9680 (val 손실 0.2106) — epoch 3 저장
+[Epoch 4] Train 0.1288 (acc 0.9530) | Val 0.2296 (acc 0.9047) | 합친 val AUC 0.9655 | lr 0.0001 | 5.3s
+[Epoch 5] Train 0.1049 (acc 0.9585) | Val 0.1673 (acc 0.9395) | 합친 val AUC 0.9774 | lr 0.0001 | 5.3s
+[SAVE] 합친 val AUC 0.9774 (val 손실 0.1673) — epoch 5 저장
+[Epoch 6] Train 0.0918 (acc 0.9660) | Val 0.1682 (acc 0.9326) | 합친 val AUC 0.9796 | lr 0.0001 | 5.3s
+[SAVE] 합친 val AUC 0.9796 (val 손실 0.1682) — epoch 6 저장
+[Epoch 7] Train 0.0595 (acc 0.9795) | Val 0.2127 (acc 0.9186) | 합친 val AUC 0.9783 | lr 0.0001 | 5.3s
+[Epoch 8] Train 0.0569 (acc 0.9785) | Val 0.1827 (acc 0.9349) | 합친 val AUC 0.9801 | lr 0.0001 | 5.3s
+[SAVE] 합친 val AUC 0.9801 (val 손실 0.1827) — epoch 8 저장
+[Epoch 9] Train 0.0562 (acc 0.9785) | Val 0.1990 (acc 0.9302) | 합친 val AUC 0.9802 | lr 0.0001 | 5.2s
+[SAVE] 합친 val AUC 0.9802 (val 손실 0.1990) — epoch 9 저장
+[LR] 0.0001 -> 5e-05 (val=0.198991)
+[Epoch 10] Train 0.0376 (acc 0.9895) | Val 0.1705 (acc 0.9372) | 합친 val AUC 0.9837 | lr 5e-05 | 5.2s
+[SAVE] 합친 val AUC 0.9837 (val 손실 0.1705) — epoch 10 저장
+[Epoch 11] Train 0.0381 (acc 0.9840) | Val 0.1855 (acc 0.9326) | 합친 val AUC 0.9827 | lr 5e-05 | 5.3s
+[Epoch 12] Train 0.0338 (acc 0.9895) | Val 0.2445 (acc 0.9279) | 합친 val AUC 0.9822 | lr 5e-05 | 5.2s
+[Epoch 13] Train 0.0342 (acc 0.9870) | Val 0.1616 (acc 0.9349) | 합친 val AUC 0.9867 | lr 5e-05 | 5.2s
+[SAVE] 합친 val AUC 0.9867 (val 손실 0.1616) — epoch 13 저장
+[Epoch 14] Train 0.0370 (acc 0.9880) | Val 0.1781 (acc 0.9326) | 합친 val AUC 0.9866 | lr 5e-05 | 5.2s
+[Epoch 15] Train 0.0313 (acc 0.9875) | Val 0.2157 (acc 0.9279) | 합친 val AUC 0.9860 | lr 5e-05 | 5.2s
+[Epoch 16] Train 0.0332 (acc 0.9860) | Val 0.2243 (acc 0.9326) | 합친 val AUC 0.9846 | lr 5e-05 | 5.2s
+[Epoch 17] Train 0.0352 (acc 0.9860) | Val 0.2097 (acc 0.9302) | 합친 val AUC 0.9852 | lr 5e-05 | 5.2s
+[LR] 5e-05 -> 2.5e-05 (val=0.209696)
+[Epoch 18] Train 0.0284 (acc 0.9885) | Val 0.1790 (acc 0.9372) | 합친 val AUC 0.9857 | lr 2.5e-05 | 5.2s
+[Epoch 19] Train 0.0268 (acc 0.9910) | Val 0.1641 (acc 0.9442) | 합친 val AUC 0.9871 | lr 2.5e-05 | 5.2s
+[SAVE] 합친 val AUC 0.9871 (val 손실 0.1641) — epoch 19 저장
+[Epoch 20] Train 0.0256 (acc 0.9905) | Val 0.1712 (acc 0.9395) | 합친 val AUC 0.9868 | lr 2.5e-05 | 5.2s
+[Epoch 21] Train 0.0241 (acc 0.9910) | Val 0.2017 (acc 0.9326) | 합친 val AUC 0.9855 | lr 2.5e-05 | 5.3s
+[LR] 2.5e-05 -> 1.25e-05 (val=0.201737)
+[Epoch 22] Train 0.0265 (acc 0.9895) | Val 0.1930 (acc 0.9326) | 합친 val AUC 0.9860 | lr 1.25e-05 | 5.3s
+[Epoch 23] Train 0.0201 (acc 0.9930) | Val 0.1841 (acc 0.9395) | 합친 val AUC 0.9860 | lr 1.25e-05 | 5.3s
+[INFO] 조기 종료(val 손실 10 epoch 개선 없음). 저장된 epoch = 19
+[INFO] 학습 기록 저장(완주 표식): /content/drive/MyDrive/NewProject/codes/experiments/Mark4.4/plots/mn10_teacher_history_mark4.4.csv
+[EVAL] mark4.4: train(증강 없음) Acc 1.0000 (3차 0.996) · val Acc/P/R/F1 0.9442/0.9461/0.9442/0.9441 · 합친 val AUC 0.9871 · BN 재추정 Δ -0.0023 → 통과

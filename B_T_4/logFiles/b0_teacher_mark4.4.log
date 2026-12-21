@@ -1,0 +1,85 @@
+
+===== 2026-10-23 11:59:20 /usr/bin/python3 -u model/run_teachers.py --mark_version mark4.4 --recipe run3
+Global seed set to 42
+[INFO] Teacher encoder: TeacherAudioEncoder (488,576 params)
+[INFO] Teacher training started for mark4.4 on cuda | recipe=run3 | segments/batch=8 (조각 단위 손실) | SpecAugment on (F<=12, T<=20)
+[INFO] Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792756809.003470   43702 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792756814.541094   43702 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1792756814.541635   43702 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.56it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.56it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 79.12it/s]
+[Epoch 1] Train 0.5456 | Val 0.5033
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 2] Train 0.4669 | Val 0.4635
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 3] Train 0.4399 | Val 0.5048
+[Epoch 4] Train 0.4114 | Val 0.5205
+[Epoch 5] Train 0.3982 | Val 0.4824
+[Epoch 6] Train 0.3830 | Val 0.4215
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 7] Train 0.3702 | Val 0.4078
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 8] Train 0.3670 | Val 0.4327
+[Epoch 9] Train 0.3560 | Val 0.4093
+[Epoch 10] Train 0.3465 | Val 0.3923
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 11] Train 0.3422 | Val 0.4203
+[Epoch 12] Train 0.3336 | Val 0.3946
+[Epoch 13] Train 0.3300 | Val 0.4038
+[Epoch 14] Train 0.3242 | Val 0.4389
+[LR] 0.0001 -> 5e-05 (val=0.438914)
+[Epoch 15] Train 0.3074 | Val 0.3900
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 16] Train 0.2947 | Val 0.4032
+[Epoch 17] Train 0.2923 | Val 0.4134
+[Epoch 18] Train 0.2892 | Val 0.3908
+[Epoch 19] Train 0.2903 | Val 0.4321
+[LR] 5e-05 -> 2.5e-05 (val=0.432150)
+[Epoch 20] Train 0.2742 | Val 0.3814
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 21] Train 0.2753 | Val 0.4167
+[Epoch 22] Train 0.2707 | Val 0.3976
+[Epoch 23] Train 0.2680 | Val 0.4358
+[Epoch 24] Train 0.2685 | Val 0.4351
+[LR] 2.5e-05 -> 1.25e-05 (val=0.435136)
+[Epoch 25] Train 0.2634 | Val 0.4356
+[Epoch 26] Train 0.2606 | Val 0.4228
+[Epoch 27] Train 0.2586 | Val 0.4118
+[Epoch 28] Train 0.2621 | Val 0.4135
+[LR] 1.25e-05 -> 6.25e-06 (val=0.413480)
+[Epoch 29] Train 0.2581 | Val 0.4165
+[Epoch 30] Train 0.2585 | Val 0.4235
+[INFO] Early stopping.
+[INFO] Promoted and verified best teacher checkpoint pair.
+[INFO] Loss curve saved: /content/drive/MyDrive/NewProject/codes/experiments/Mark4.4/plots/loss_curve_teacher_train_val_mark4.4.png
+{
+  "mark_version": "mark4.4",
+  "split": "val",
+  "decision_threshold": 0.5,
+  "clip_aggregation": "mean_probability",
+  "classes": [
+    "machine_noise",
+    "others"
+  ],
+  "n_samples": 430,
+  "metrics": {
+    "Accuracy": 0.8976744186046511,
+    "Macro Precision": 0.8979843685726039,
+    "Macro Recall": 0.8976744186046512,
+    "Macro F1": 0.8976544919508396
+  },
+  "teacher_run_id": "c9c38dda-c29d-4351-98a4-a2abf9f125e3",
+  "encoder_sha256": "b5d10f1c749edd7462b021ce3c1bdab8cd09852d8aa0b8b8eec4f9b47d2db94b",
+  "classifier_sha256": "476e683eda3c7f5f8ffa48e25a86bc0e023654cbb333a42f9338a2c4568aa513",
+  "dataset_index_sha256": "da635c32ca9f94090181126fbe925eb87e7667cefe400fd23469af52666c5c70",
+  "audio_manifest_sha256": "08fb5799715d572dd92fcd38b0c6c0829b4459d8c1bc0e87e659aae29d4bd8e5"
+}
+[완료] teacher 학습과 val 검증이 모두 성공했습니다.

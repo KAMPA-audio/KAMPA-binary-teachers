@@ -1,0 +1,16 @@
+# Audio is never committed (see data/README.md).
+*.wav
+B_T_*/data/train/
+B_T_*/data/val/
+B_T_*/data/test/
+
+# Weights come from the KAMPA release (scripts/download_weights.sh).
+*.pt
+*.pth
+B_T_*/weights/
+
+# Links made by scripts/link_code_names.sh
+/Mark4.[1-8]
+
+__pycache__/
+.venv/

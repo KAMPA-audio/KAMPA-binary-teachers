@@ -1,0 +1,33 @@
+# Local CPU environment, Python 3.8. Training ran on Google Colab (NVIDIA L4) with Colab's own PyTorch;
+# do not install the +cpu wheels there.
+#   python -m venv .venv
+#   .venv/bin/python -m pip install -U pip wheel setuptools
+#   .venv/bin/python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.4.1+cpu
+torchaudio==2.4.1+cpu
+torchvision==0.19.1+cpu          # EfficientAT mn10 uses torchvision.ops.misc.ConvNormActivation
+
+# Text prompts of the segment teacher (B0). sentence-transformers 2.2.2 fails to import with current huggingface_hub.
+sentence-transformers==2.7.0
+transformers==4.46.3
+huggingface-hub==0.36.2
+
+librosa==0.10.2.post1
+soundfile==0.12.1
+pydub==0.25.1
+
+numpy==1.24.4
+scipy==1.10.1
+pandas==2.0.3
+scikit-learn==1.3.2
+matplotlib==3.7.5
+seaborn==0.13.2
+tqdm==4.66.5
+
+# Data tools in preprocessing/: provenance workbook and FSD50K downloads
+openpyxl==3.1.5
+requests==2.32.3
+
+# FLOP count in model/profile_efficiency.py
+thop==0.1.1.post2209072238

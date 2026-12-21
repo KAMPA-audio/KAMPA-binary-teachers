@@ -1,0 +1,83 @@
+{
+  "mark_version": "mark4.3",
+  "target_class": "construction",
+  "checkpoint": "mn10_teacher_mark4.3.pt",
+  "saved_epoch": 19,
+  "provenance": {
+    "dataset_index_sha256": "37d04eab2a937fec07710cb949c526441850e68dfea63e0f504e8820b7bf4f34",
+    "audio_manifest_sha256": "f5f0832c5ae2cbb1e729033ccab14fa8eaba9c64e79b66007e6e39c9d2c2311b",
+    "split_counts": {
+      "train": 2000,
+      "val": 430
+    },
+    "run_id": "7543d776-26cf-4b0c-9b78-3293b3c15b13",
+    "seed": 42,
+    "best_epoch": 19,
+    "target_class": "construction",
+    "classes": [
+      "construction",
+      "others"
+    ],
+    "select_metric": "pooled_val_auc",
+    "clip_aggregation": "clip",
+    "teacher_code_sha256": "bb388c26773e2747daf8639a062600d1f9dc7be81b330a917a62e89a6ab14ca3",
+    "recipe": {
+      "optimizer": "Adam",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "batch_clips": 16,
+      "sched": "ReduceLROnPlateau(0.5,3)",
+      "patience": 10,
+      "epochs_max": 80,
+      "spec_augment": true
+    },
+    "runtime": {
+      "python": "3.13.15",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "device": "cuda",
+      "gpu": "NVIDIA L4",
+      "sm": "89"
+    }
+  },
+  "train_clean": {
+    "loss": 0.0006302279755182099,
+    "Accuracy": 1.0,
+    "Macro Precision": 1.0,
+    "Macro Recall": 1.0,
+    "Macro F1": 1.0,
+    "run3_reference_accuracy": 0.999
+  },
+  "val_binary": {
+    "loss": 0.08356024995446205,
+    "threshold": 0.5,
+    "Accuracy": 0.9697674418604652,
+    "Macro Precision": 0.9698589233166003,
+    "Macro Recall": 0.9697674418604652,
+    "Macro F1": 0.9697659702202919
+  },
+  "pooled_val": {
+    "auc": 0.9985316387236344,
+    "n": 1935,
+    "claim_rate_on_other_targets": {
+      "dog_bark": 0.004651162773370743,
+      "dragging": 0.0,
+      "heavy_impact": 0.0,
+      "machine_noise": 0.04651162773370743,
+      "talking": 0.0,
+      "water_shower": 0.0,
+      "water_toilet": 0.0
+    },
+    "mean_claim_rate_on_other_targets": 0.007308970072439739
+  },
+  "bn_reestimate": {
+    "val_accuracy_after": 0.9651162790697675,
+    "delta": -0.0046511627906976605,
+    "tolerance": 0.02
+  },
+  "verdict": {
+    "under_trained": false,
+    "bn_unstable": false,
+    "pass": true
+  }
+}

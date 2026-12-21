@@ -1,0 +1,44 @@
+
+===== 2026-10-23 10:40:07 /usr/bin/python3 -u -m teacher_mn10.train_teacher --mark_version mark4.2
+[RUNTIME] python 3.13.15 · torch 2.11.0+cu130 · cuda 13.0 · device cuda · gpu NVIDIA L4 · sm 89
+[INFO] mark4.2 mn10 교사 — 자기 클래스 dragging 대 others
+[DATA] train: 2000클립 (자기 클래스 1000 · others 1000)
+[DATA] val: 430클립 (자기 클래스 215 · others 215)
+[DATA] 합친 val: 1935클립 (자기 클래스 215 · others 1720)
+/usr/local/lib/python3.13/dist-packages/torchvision/ops/misc.py:121: UserWarning: Don't use ConvNormActivation directly, please use Conv2dNormActivation and Conv3dNormActivation instead.
+  warnings.warn(
+[INFO] 학습 절차: Adam lr=0.0001, weight_decay=0.0001, ReduceLROnPlateau(factor=0.5, patience=3), 조기 종료 patience=10(val 손실), 저장 기준 = 합친 val AUC, SpecAugment=on, 배치 16클립, 최대 80 epoch
+[Epoch 1] Train 0.5132 (acc 0.8180) | Val 0.3400 (acc 0.8884) | 합친 val AUC 0.9517 | lr 0.0001 | 6.0s
+[SAVE] 합친 val AUC 0.9517 (val 손실 0.3400) — epoch 1 저장
+[Epoch 2] Train 0.1709 (acc 0.9345) | Val 0.1825 (acc 0.9419) | 합친 val AUC 0.9816 | lr 0.0001 | 5.1s
+[SAVE] 합친 val AUC 0.9816 (val 손실 0.1825) — epoch 2 저장
+[Epoch 3] Train 0.1130 (acc 0.9600) | Val 0.1497 (acc 0.9419) | 합친 val AUC 0.9872 | lr 0.0001 | 5.1s
+[SAVE] 합친 val AUC 0.9872 (val 손실 0.1497) — epoch 3 저장
+[Epoch 4] Train 0.0697 (acc 0.9730) | Val 0.1550 (acc 0.9326) | 합친 val AUC 0.9881 | lr 0.0001 | 5.1s
+[SAVE] 합친 val AUC 0.9881 (val 손실 0.1550) — epoch 4 저장
+[Epoch 5] Train 0.0613 (acc 0.9785) | Val 0.1514 (acc 0.9419) | 합친 val AUC 0.9892 | lr 0.0001 | 5.1s
+[SAVE] 합친 val AUC 0.9892 (val 손실 0.1514) — epoch 5 저장
+[Epoch 6] Train 0.0496 (acc 0.9840) | Val 0.1714 (acc 0.9372) | 합친 val AUC 0.9876 | lr 0.0001 | 5.1s
+[Epoch 7] Train 0.0529 (acc 0.9815) | Val 0.1220 (acc 0.9581) | 합친 val AUC 0.9904 | lr 0.0001 | 5.1s
+[SAVE] 합친 val AUC 0.9904 (val 손실 0.1220) — epoch 7 저장
+[Epoch 8] Train 0.0365 (acc 0.9875) | Val 0.1697 (acc 0.9395) | 합친 val AUC 0.9905 | lr 0.0001 | 5.0s
+[SAVE] 합친 val AUC 0.9905 (val 손실 0.1697) — epoch 8 저장
+[Epoch 9] Train 0.0334 (acc 0.9915) | Val 0.1856 (acc 0.9186) | 합친 val AUC 0.9909 | lr 0.0001 | 5.1s
+[SAVE] 합친 val AUC 0.9909 (val 손실 0.1856) — epoch 9 저장
+[Epoch 10] Train 0.0257 (acc 0.9925) | Val 0.1857 (acc 0.9326) | 합친 val AUC 0.9913 | lr 0.0001 | 5.0s
+[SAVE] 합친 val AUC 0.9913 (val 손실 0.1857) — epoch 10 저장
+[Epoch 11] Train 0.0206 (acc 0.9925) | Val 0.1456 (acc 0.9488) | 합친 val AUC 0.9894 | lr 0.0001 | 5.0s
+[LR] 0.0001 -> 5e-05 (val=0.145613)
+[Epoch 12] Train 0.0248 (acc 0.9920) | Val 0.2099 (acc 0.9256) | 합친 val AUC 0.9912 | lr 5e-05 | 5.1s
+[Epoch 13] Train 0.0253 (acc 0.9900) | Val 0.1616 (acc 0.9442) | 합친 val AUC 0.9900 | lr 5e-05 | 5.1s
+[Epoch 14] Train 0.0232 (acc 0.9925) | Val 0.1627 (acc 0.9419) | 합친 val AUC 0.9909 | lr 5e-05 | 5.1s
+[Epoch 15] Train 0.0192 (acc 0.9930) | Val 0.1683 (acc 0.9419) | 합친 val AUC 0.9914 | lr 5e-05 | 5.1s
+[SAVE] 합친 val AUC 0.9914 (val 손실 0.1683) — epoch 15 저장
+[LR] 5e-05 -> 2.5e-05 (val=0.168267)
+[Epoch 16] Train 0.0121 (acc 0.9970) | Val 0.1621 (acc 0.9442) | 합친 val AUC 0.9914 | lr 2.5e-05 | 5.1s
+[SAVE] 합친 val AUC 0.9914 (val 손실 0.1621) — epoch 16 저장
+[Epoch 17] Train 0.0172 (acc 0.9950) | Val 0.1892 (acc 0.9395) | 합친 val AUC 0.9915 | lr 2.5e-05 | 5.1s
+[SAVE] 합친 val AUC 0.9915 (val 손실 0.1892) — epoch 17 저장
+[INFO] 조기 종료(val 손실 10 epoch 개선 없음). 저장된 epoch = 17
+[INFO] 학습 기록 저장(완주 표식): /content/drive/MyDrive/NewProject/codes/experiments/Mark4.2/plots/mn10_teacher_history_mark4.2.csv
+[EVAL] mark4.2: train(증강 없음) Acc 1.0000 (3차 0.9875) · val Acc/P/R/F1 0.9395/0.9451/0.9395/0.9393 · 합친 val AUC 0.9915 · BN 재추정 Δ +0.0093 → 통과

@@ -1,0 +1,83 @@
+{
+  "mark_version": "mark4.5",
+  "target_class": "talking",
+  "checkpoint": "mn10_teacher_mark4.5.pt",
+  "saved_epoch": 11,
+  "provenance": {
+    "dataset_index_sha256": "93438b940a73c99afb55554038d852d9359e4e265831a28ea4fd5552c6ba427c",
+    "audio_manifest_sha256": "16eac8553478c1c23bda10498eb3cf94fcf3b136036f4b2c478fa90a9f67ab79",
+    "split_counts": {
+      "train": 2000,
+      "val": 430
+    },
+    "run_id": "a57917e3-e5f2-4cc6-9efb-aa01cbd7fdb3",
+    "seed": 42,
+    "best_epoch": 11,
+    "target_class": "talking",
+    "classes": [
+      "talking",
+      "others"
+    ],
+    "select_metric": "pooled_val_auc",
+    "clip_aggregation": "clip",
+    "teacher_code_sha256": "bb388c26773e2747daf8639a062600d1f9dc7be81b330a917a62e89a6ab14ca3",
+    "recipe": {
+      "optimizer": "Adam",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "batch_clips": 16,
+      "sched": "ReduceLROnPlateau(0.5,3)",
+      "patience": 10,
+      "epochs_max": 80,
+      "spec_augment": true
+    },
+    "runtime": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "device": "cuda",
+      "gpu": "NVIDIA L4",
+      "sm": "89"
+    }
+  },
+  "train_clean": {
+    "loss": 0.0009619660680182278,
+    "Accuracy": 1.0,
+    "Macro Precision": 1.0,
+    "Macro Recall": 1.0,
+    "Macro F1": 1.0,
+    "run3_reference_accuracy": 0.998
+  },
+  "val_binary": {
+    "loss": 0.42521898581884626,
+    "threshold": 0.5,
+    "Accuracy": 0.8744186046511628,
+    "Macro Precision": 0.8958261863922241,
+    "Macro Recall": 0.8744186046511628,
+    "Macro F1": 0.8726973684210526
+  },
+  "pooled_val": {
+    "auc": 0.9926392644672796,
+    "n": 1935,
+    "claim_rate_on_other_targets": {
+      "construction": 0.0,
+      "dog_bark": 0.0,
+      "dragging": 0.0,
+      "heavy_impact": 0.0,
+      "machine_noise": 0.0,
+      "water_shower": 0.0,
+      "water_toilet": 0.0
+    },
+    "mean_claim_rate_on_other_targets": 0.0
+  },
+  "bn_reestimate": {
+    "val_accuracy_after": 0.8860465116279069,
+    "delta": 0.011627906976744096,
+    "tolerance": 0.02
+  },
+  "verdict": {
+    "under_trained": false,
+    "bn_unstable": false,
+    "pass": true
+  }
+}

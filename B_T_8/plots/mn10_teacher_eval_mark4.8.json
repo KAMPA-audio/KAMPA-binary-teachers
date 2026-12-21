@@ -1,0 +1,83 @@
+{
+  "mark_version": "mark4.8",
+  "target_class": "dog_bark",
+  "checkpoint": "mn10_teacher_mark4.8.pt",
+  "saved_epoch": 8,
+  "provenance": {
+    "dataset_index_sha256": "4a2f5ccddd52d155d59d87797b1f39c6b399cf8fa5f6146fc0d557fc92c9e250",
+    "audio_manifest_sha256": "6aa36d391328880dfc842876d096f808a4337529853b99f65248ec6ca8e3ab6f",
+    "split_counts": {
+      "train": 2000,
+      "val": 430
+    },
+    "run_id": "38e6545b-4c11-488e-8037-dcf2c59bce4a",
+    "seed": 42,
+    "best_epoch": 8,
+    "target_class": "dog_bark",
+    "classes": [
+      "dog_bark",
+      "others"
+    ],
+    "select_metric": "pooled_val_auc",
+    "clip_aggregation": "clip",
+    "teacher_code_sha256": "bb388c26773e2747daf8639a062600d1f9dc7be81b330a917a62e89a6ab14ca3",
+    "recipe": {
+      "optimizer": "Adam",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "batch_clips": 16,
+      "sched": "ReduceLROnPlateau(0.5,3)",
+      "patience": 10,
+      "epochs_max": 80,
+      "spec_augment": true
+    },
+    "runtime": {
+      "python": "3.13.15",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "device": "cuda",
+      "gpu": "NVIDIA L4",
+      "sm": "89"
+    }
+  },
+  "train_clean": {
+    "loss": 0.01412685977568617,
+    "Accuracy": 0.9975,
+    "Macro Precision": 0.9975044775402979,
+    "Macro Recall": 0.9975,
+    "Macro F1": 0.9974999943749873,
+    "run3_reference_accuracy": 0.9775
+  },
+  "val_binary": {
+    "loss": 0.11363664006077966,
+    "threshold": 0.5,
+    "Accuracy": 0.9697674418604652,
+    "Macro Precision": 0.9697776047075113,
+    "Macro Recall": 0.9697674418604652,
+    "Macro F1": 0.9697672783519652
+  },
+  "pooled_val": {
+    "auc": 0.9945348837209302,
+    "n": 1935,
+    "claim_rate_on_other_targets": {
+      "construction": 0.01860465109348297,
+      "dragging": 0.023255813866853714,
+      "heavy_impact": 0.01860465109348297,
+      "machine_noise": 0.009302325546741486,
+      "talking": 0.0325581394135952,
+      "water_shower": 0.0,
+      "water_toilet": 0.0
+    },
+    "mean_claim_rate_on_other_targets": 0.014617940144879478
+  },
+  "bn_reestimate": {
+    "val_accuracy_after": 0.9697674418604652,
+    "delta": 0.0,
+    "tolerance": 0.02
+  },
+  "verdict": {
+    "under_trained": false,
+    "bn_unstable": false,
+    "pass": true
+  }
+}

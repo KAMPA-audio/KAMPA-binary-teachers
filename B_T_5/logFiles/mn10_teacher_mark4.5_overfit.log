@@ -1,0 +1,43 @@
+
+===== 2026-10-23 12:17:05 /usr/bin/python3 -u -m teacher_mn10.train_teacher --mark_version mark4.5 --overfit_check 64
+[RUNTIME] python 3.13.15 · torch 2.11.0+cu130 · cuda 13.0 · device cuda · gpu NVIDIA L4 · sm 89
+[INFO] mark4.5 mn10 교사 — 자기 클래스 talking 대 others
+[DATA] 과적합 시험 64클립: 64클립 (자기 클래스 32 · others 32)
+/usr/local/lib/python3.13/dist-packages/torchvision/ops/misc.py:121: UserWarning: Don't use ConvNormActivation directly, please use Conv2dNormActivation and Conv3dNormActivation instead.
+  warnings.warn(
+[OVERFIT] step 1: 묶음 전체 손실 0.6893
+[OVERFIT] step 20: 묶음 전체 손실 0.6154
+[OVERFIT] step 40: 묶음 전체 손실 0.5062
+[OVERFIT] step 60: 묶음 전체 손실 0.3568
+[OVERFIT] step 80: 묶음 전체 손실 0.1951
+[OVERFIT] step 100: 묶음 전체 손실 0.0888
+[OVERFIT] step 120: 묶음 전체 손실 0.0407
+[OVERFIT] 통과 — 120 step 만에 손실 0.0407 < 0.05
+
+===== 2026-10-24 16:25:12 /usr/bin/python3 -u -m teacher_mn10.train_teacher --mark_version mark4.5 --overfit_check 64
+[RUNTIME] python 3.13.16 · torch 2.11.0+cu130 · cuda 13.0 · device cuda · gpu NVIDIA L4 · sm 89
+[INFO] mark4.5 mn10 교사 — 자기 클래스 talking 대 others
+[DATA] 과적합 시험 64클립: 64클립 (자기 클래스 32 · others 32)
+/usr/local/lib/python3.13/dist-packages/torchvision/ops/misc.py:121: UserWarning: Don't use ConvNormActivation directly, please use Conv2dNormActivation and Conv3dNormActivation instead.
+  warnings.warn(
+[OVERFIT] step 1: 묶음 전체 손실 0.6718
+[OVERFIT] step 20: 묶음 전체 손실 0.5621
+[OVERFIT] step 40: 묶음 전체 손실 0.3867
+[OVERFIT] step 60: 묶음 전체 손실 0.1888
+[OVERFIT] step 80: 묶음 전체 손실 0.0734
+[OVERFIT] step 100: 묶음 전체 손실 0.0298
+[OVERFIT] 통과 — 100 step 만에 손실 0.0298 < 0.05
+
+===== 2026-10-24 20:13:13 /usr/bin/python3 -u -m teacher_mn10.train_teacher --mark_version mark4.5 --overfit_check 64
+[RUNTIME] python 3.13.16 · torch 2.11.0+cu130 · cuda 13.0 · device cuda · gpu NVIDIA L4 · sm 89
+[INFO] mark4.5 mn10 교사 — 자기 클래스 talking 대 others
+[DATA] 과적합 시험 64클립: 64클립 (자기 클래스 32 · others 32)
+/usr/local/lib/python3.13/dist-packages/torchvision/ops/misc.py:121: UserWarning: Don't use ConvNormActivation directly, please use Conv2dNormActivation and Conv3dNormActivation instead.
+  warnings.warn(
+[OVERFIT] step 1: 묶음 전체 손실 0.6718
+[OVERFIT] step 20: 묶음 전체 손실 0.5621
+[OVERFIT] step 40: 묶음 전체 손실 0.3867
+[OVERFIT] step 60: 묶음 전체 손실 0.1888
+[OVERFIT] step 80: 묶음 전체 손실 0.0734
+[OVERFIT] step 100: 묶음 전체 손실 0.0298
+[OVERFIT] 통과 — 100 step 만에 손실 0.0298 < 0.05

@@ -1,0 +1,66 @@
+
+===== 2026-10-23 13:35:48 /usr/bin/python3 -u model/run_teachers.py --mark_version mark4.7 --recipe run3
+Global seed set to 42
+[INFO] Teacher encoder: TeacherAudioEncoder (488,576 params)
+[INFO] Teacher training started for mark4.7 on cuda | recipe=run3 | segments/batch=8 (조각 단위 손실) | SpecAugment on (F<=12, T<=20)
+[INFO] Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792762600.581373   15396 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792762605.784322   15396 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1792762605.784884   15396 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.58it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00,  2.58it/s]
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches: 100%|██████████| 1/1 [00:00<00:00, 70.04it/s]
+[Epoch 1] Train 0.4013 | Val 0.3239
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 2] Train 0.3421 | Val 0.3090
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 3] Train 0.3295 | Val 0.3403
+[Epoch 4] Train 0.3146 | Val 0.3088
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 5] Train 0.3106 | Val 0.3294
+[Epoch 6] Train 0.3022 | Val 0.2775
+[INFO] Improved. Staged best teacher on local disk.
+[Epoch 7] Train 0.2954 | Val 0.3320
+[Epoch 8] Train 0.2882 | Val 0.3181
+[Epoch 9] Train 0.2847 | Val 0.2912
+[Epoch 10] Train 0.2812 | Val 0.2958
+[LR] 0.0001 -> 5e-05 (val=0.295822)
+[Epoch 11] Train 0.2681 | Val 0.3010
+[Epoch 12] Train 0.2629 | Val 0.3297
+[Epoch 13] Train 0.2627 | Val 0.3143
+[Epoch 14] Train 0.2577 | Val 0.2890
+[LR] 5e-05 -> 2.5e-05 (val=0.288951)
+[Epoch 15] Train 0.2535 | Val 0.2928
+[Epoch 16] Train 0.2492 | Val 0.2950
+[INFO] Early stopping.
+[INFO] Promoted and verified best teacher checkpoint pair.
+[INFO] Loss curve saved: /content/drive/MyDrive/NewProject/codes/experiments/Mark4.7/plots/loss_curve_teacher_train_val_mark4.7.png
+{
+  "mark_version": "mark4.7",
+  "split": "val",
+  "decision_threshold": 0.5,
+  "clip_aggregation": "mean_probability",
+  "classes": [
+    "water_shower",
+    "others"
+  ],
+  "n_samples": 430,
+  "metrics": {
+    "Accuracy": 0.9651162790697675,
+    "Macro Precision": 0.9663369772687836,
+    "Macro Recall": 0.9651162790697674,
+    "Macro F1": 0.965093435942396
+  },
+  "teacher_run_id": "555d4dd8-db50-42e6-9d1a-96830ab1fb87",
+  "encoder_sha256": "28c93c52449756eb1980211c35ce8ab7538fd3e0fc814358482c936a0ff20910",
+  "classifier_sha256": "708be17f6830c01af3de0b2ed5513b46790a2f0be57e44ed05ee5f94fa00ab1e",
+  "dataset_index_sha256": "3e028a16f1976173d5920c03e1b88258d4afca1b7313977d2f673087086e9787",
+  "audio_manifest_sha256": "7978d897801b69cc6457561c0b4720e779b0caecafe1ba4c733c1edd9f7f61bb"
+}
+[완료] teacher 학습과 val 검증이 모두 성공했습니다.
