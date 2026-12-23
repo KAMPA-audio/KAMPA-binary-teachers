@@ -1,7 +1,7 @@
 # B_T_6: water_toilet teacher
 
-Binary teacher that decides whether a 3 s, 16 kHz mono clip is `water_toilet` or `others`.
-Part of the [KAMPA binary teachers](../README.md); KAMPA uses the mn10 version of this teacher.
+This binary teacher decides whether a 3 s, 16 kHz mono clip is `water_toilet` or `others`. It is one of the eight
+[KAMPA binary teachers](../README.md).
 
 ## Data
 
@@ -11,20 +11,22 @@ Part of the [KAMPA binary teachers](../README.md); KAMPA uses the mn10 version o
 | val | 215 | 215 |
 | test | 215 | 215 |
 
-Source collections: `aihub` 1,937, `fsd50k` 624, `esc50` 125, `snu_b36_50e` 66, `sins` 36, `voices` 22, `chime_home` 14, `bbc` 12, `bedavin` 12, `clotho` 12. Clip-level provenance is in [`data/provenance.csv`](data/provenance.csv), the SHA-256 of every clip in `data_release_*.json`, and the index read by the code in `dataset_index_*.csv`.
+The clips come from `aihub` (1,937), `fsd50k` (624), `esc50` (125), `snu_b36_50e` (66), `sins` (36), `voices` (22), `chime_home` (14), `bbc` (12), `bedavin` (12), `clotho` (12). [`data/provenance.csv`](data/provenance.csv) gives the provenance of each
+clip, `data_release_*.json` the SHA-256 of each clip, and `dataset_index_*.csv` the index read by the code.
 
 ## Results (validation, 430 clips, threshold 0.5)
 
-| Version | Accuracy | Macro Precision | Macro Recall | Macro F1 |
+| Teacher | Accuracy | Macro Precision | Macro Recall | Macro F1 |
 |---|---|---|---|---|
 | mn10 teacher | 0.9837 | 0.9840 | 0.9837 | 0.9837 |
-| Segment teacher (B0) | 0.9651 | 0.9654 | 0.9651 | 0.9651 |
 
-mn10 teacher: pooled val AUC 0.9996, checkpoint from epoch 11, gate verdict pass.
-Stored outputs: `plots/mn10_teacher_eval_*.json`, `plots/mn10_teacher_history_*.csv`, `plots/mn10_teacher_curve_*.png`,
-`plots/teacher_data_release_*.json`, and the training logs in `logFiles/`.
+The teacher reaches a pooled val AUC of 0.9996 with the checkpoint from epoch 11 and passed its post-training check
+for under-training and BatchNorm stability. The run stored `plots/mn10_teacher_eval_*.json`,
+`plots/mn10_teacher_history_*.csv`, `plots/mn10_teacher_curve_*.png` and `plots/teacher_data_release_*.json`, and the
+training logs are in `logFiles/`.
 
 ## Running
 
-Weights, links and training commands: see the [top-level README](../README.md#training-a-teacher).
-`notebooks/train_teacher.ipynb` is the Colab runbook that trained both versions (Korean comments).
+The [top-level README](../README.md#training-a-teacher) describes the weights, the links and the training commands.
+`notebooks/train_teacher.ipynb` is the Colab runbook of this teacher, and `notebooks/train_teacher_en.ipynb` is its
+English version.
