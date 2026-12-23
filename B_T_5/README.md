@@ -1,5 +1,7 @@
 # B_T_5: speech teacher
 
+English | [한국어](README.ko.md)
+
 This binary teacher decides whether a 3 s, 16 kHz mono clip is `speech` (named `talking` in file names and index files) or `others`. It is one of the eight
 [KAMPA binary teachers](../README.md).
 

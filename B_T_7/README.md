@@ -1,5 +1,7 @@
 # B_T_7: water_shower teacher
 
+English | [한국어](README.ko.md)
+
 This binary teacher decides whether a 3 s, 16 kHz mono clip is `water_shower` or `others`. It is one of the eight
 [KAMPA binary teachers](../README.md).
 

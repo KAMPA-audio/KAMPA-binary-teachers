@@ -1,5 +1,7 @@
 # B_T_3: construction teacher
 
+English | [한국어](README.ko.md)
+
 This binary teacher decides whether a 3 s, 16 kHz mono clip is `construction` or `others`. It is one of the eight
 [KAMPA binary teachers](../README.md).
 

@@ -1,5 +1,7 @@
 # B_T_8: dog_bark teacher
 
+English | [한국어](README.ko.md)
+
 This binary teacher decides whether a 3 s, 16 kHz mono clip is `dog_bark` or `others`. It is one of the eight
 [KAMPA binary teachers](../README.md).
 
