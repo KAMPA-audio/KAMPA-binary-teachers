@@ -2,8 +2,8 @@
 
 English | [한국어](README.ko.md)
 
-Training code, data lists, clip provenance and stored results of the eight binary teachers used by
-[KAMPA](https://github.com/KAMPA-audio/KAMPA). Each teacher decides whether a three-second, 16 kHz mono clip
+This repository holds the training code, data lists, clip provenance and stored results of the eight binary teachers
+used by [KAMPA](https://github.com/KAMPA-audio/KAMPA). Each teacher decides whether a three-second, 16 kHz mono clip
 belongs to one named sound or to `others`. KAMPA keeps the eight teachers fixed and combines their scores into
 pseudo-labels for its nine-class student.
 
@@ -24,14 +24,14 @@ Su Jin Ahn, Haeng Woon Kim, Ji Su Park (manuscript in preparation)
 
 In file names and index files the class `speech` appears as `talking`.
 
-Each teacher is EfficientAT mn10 (AudioSet pre-trained) with a binary head and sees the whole 3 s clip. The
-training code is in `teacher_mn10/`.
+Each teacher is an EfficientAT mn10 model pre-trained on AudioSet with a binary head, and it sees the whole 3 s clip.
+The training code is in `teacher_mn10/`.
 
 ## Results
 
-Validation split of each teacher (430 clips), decision threshold 0.5. Precision, recall and F1 are macro averages
-over the two classes. "Pooled val AUC" scores the teacher's own validation set together with the 1,505 validation
-target clips of the other seven teachers, all counted as `others`.
+The table gives the results on the validation split of each teacher (430 clips) at a decision threshold of 0.5.
+Precision, recall and F1 are macro averages over the two classes. The pooled val AUC scores the teacher's own
+validation set together with the 1,505 validation target clips of the other seven teachers, which count as `others`.
 
 | Teacher | Target | Accuracy | Macro Precision | Macro Recall | Macro F1 | Pooled val AUC |
 |---|---|---|---|---|---|---|
@@ -44,37 +44,38 @@ target clips of the other seven teachers, all counted as `others`.
 | B_T_7 | water_shower | 0.9907 | 0.9907 | 0.9907 | 0.9907 | 0.9992 |
 | B_T_8 | dog_bark | 0.9698 | 0.9698 | 0.9698 | 0.9698 | 0.9945 |
 
-Each value comes from `B_T_<n>/plots/mn10_teacher_eval_*.json`, written by the run.
-[`results/teacher_summary.csv`](results/teacher_summary.csv) adds clip counts, the epoch kept, the mean share of
-other teachers' validation targets that each teacher claims as its own sound, and the SHA-256 of the index file each
-run used.
+Each value comes from `B_T_<n>/plots/mn10_teacher_eval_*.json`, which the run wrote.
+[`results/teacher_summary.csv`](results/teacher_summary.csv) adds the clip counts, the epoch kept, the mean share of
+the other teachers' validation targets that each teacher claims as its own sound, and the SHA-256 of the index file
+each run used.
 
 ### Training setup
 
-Adam, learning rate 1e-4, weight decay 1e-4, 16 clips per batch, ReduceLROnPlateau (factor 0.5, patience 3),
-early stopping after 10 epochs without improvement of the validation loss, at most 80 epochs, SpecAugment, seed 42.
-The checkpoint with the highest pooled val AUC is kept. Training ran on Google Colab with an NVIDIA L4 GPU
-(Python 3.13, PyTorch 2.11).
+We trained each teacher with Adam (learning rate 1e-4, weight decay 1e-4) on batches of 16 clips, with
+ReduceLROnPlateau (factor 0.5, patience 3), SpecAugment and seed 42. Training stops after 10 epochs without
+improvement of the validation loss or after 80 epochs, and the checkpoint with the highest pooled val AUC is kept.
+Training ran on Google Colab with an NVIDIA L4 GPU (Python 3.13, PyTorch 2.11).
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `B_T_<n>/teacher_mn10/` | Teacher training code: data loading, model, training loop and evaluation |
+| `B_T_<n>/teacher_mn10/` | Teacher training code for data loading, the model, the training loop and evaluation |
 | `B_T_<n>/preprocessing/` | Tools that cut, augment, index and check the teacher's clips |
 | `B_T_<n>/third_party/efficientat/` | EfficientAT mn10 model code (MIT License, see its LICENSE) |
-| `B_T_<n>/notebooks/train_teacher.ipynb` | Colab runbook of the teacher training (Korean comments) |
-| `B_T_<n>/dataset_index_*.csv` | Index file read by the code: `path,label` |
-| `B_T_<n>/data_release_*.json` | SHA-256 of every audio clip of the teacher |
-| `B_T_<n>/data/provenance.csv` | One row per clip: source collection, original recording, cut position, augmentation, signal statistics, SHA-256 |
+| `B_T_<n>/notebooks/train_teacher.ipynb` | Colab runbook of the teacher training, with Korean comments |
+| `B_T_<n>/dataset_index_*.csv` | Index file read by the code, with the columns `path,label` |
+| `B_T_<n>/data_release_*.json` | SHA-256 of each audio clip of the teacher |
+| `B_T_<n>/data/provenance.csv` | One row per clip with the source collection, original recording, cut position, augmentation, signal statistics and SHA-256 |
 | `B_T_<n>/plots/`, `B_T_<n>/logFiles/` | Stored outputs of the runs behind the results above |
 | `results/` | Summary table of the eight teachers |
 | `scripts/` | `download_weights.sh`, `link_code_names.sh` |
 
 ## Setup
 
-Linux with bash, `curl` and `unzip`. The scripts create symbolic links.
-Python 3.8, with versions pinned for local CPU runs (on macOS, drop the `+cpu` suffixes in `requirements.txt`).
+The scripts need Linux with bash, `curl` and `unzip`, because they create symbolic links. The code runs on
+Python 3.8, and `requirements.txt` pins the package versions for local CPU runs. On macOS, drop the `+cpu` suffixes
+in `requirements.txt`.
 
 ```bash
 python -m venv .venv
@@ -84,33 +85,33 @@ python -m venv .venv
 
 ## Weights
 
-The trained teachers are published with KAMPA
-([Release v1.0.0](https://github.com/KAMPA-audio/KAMPA/releases/tag/v1.0.0)).
+The trained teachers are published with KAMPA in
+[Release v1.0.0](https://github.com/KAMPA-audio/KAMPA/releases/tag/v1.0.0).
 
 ```bash
 bash scripts/download_weights.sh
 ```
 
-This places each teacher's files in `B_T_<n>/model/`, copies the EfficientAT mn10 AudioSet weights
-(`mn10_as_mAP_471.pt`, EfficientAT release v0.0.1) to `B_T_<n>/weights/`, and checks every file's SHA-256.
+The script places the files of each teacher in `B_T_<n>/model/`, copies the EfficientAT mn10 AudioSet weights
+(`mn10_as_mAP_471.pt`, EfficientAT release v0.0.1) to `B_T_<n>/weights/`, and checks the SHA-256 of each file.
 
 ## Data
 
-This repository contains no audio. [`data/README.md`](data/README.md) lists the source collections with their
-terms, explains the columns of `B_T_<n>/data/provenance.csv`, and describes how to rebuild the clips. Rebuilt clips go to
-`B_T_<n>/data/train/`, `B_T_<n>/data/val/` and `B_T_<n>/data/test/`, and can be checked against
-`B_T_<n>/data_release_*.json`.
+The repository contains no audio. [`data/README.md`](data/README.md) lists the source collections with their terms,
+explains the columns of `B_T_<n>/data/provenance.csv`, and describes how to rebuild the clips. Rebuilt clips go to
+`B_T_<n>/data/train/`, `B_T_<n>/data/val/` and `B_T_<n>/data/test/`, and `B_T_<n>/data_release_*.json` lets you check
+them.
 
 ## Training a teacher
 
-The code reads the other teachers' validation clips for the pooled val AUC, and it finds the other teacher folders
-under their code identifiers (table below). Create those links once:
+The code reads the validation clips of the other teachers to compute the pooled val AUC, and it finds the other
+teacher folders under their code identifiers. Before the first training, create these links with
 
 ```bash
 bash scripts/link_code_names.sh
 ```
 
-Then, from a teacher folder, with `<id>` taken from the table below:
+Then run the training from a teacher folder, with `<id>` taken from the table under Code identifiers.
 
 ```bash
 cd B_T_1
@@ -118,25 +119,25 @@ python -m teacher_mn10.train_teacher --mark_version <id> --overfit_check 64   # 
 python -m teacher_mn10.train_teacher --mark_version <id>                      # training, then evaluation
 ```
 
-Training writes to the same file names as the stored results and the downloaded weights: it replaces
-`model/mn10_teacher_<id>.pt` and the files in `plots/`. `git checkout -- B_T_<n>/plots`
-restores the stored outputs and `bash scripts/download_weights.sh` the released weights. For a quick run of the mn10
-teacher, add `--max_clips 32 --epochs 1`. Its files carry the suffix `_smoke`.
+Training writes to the file names of the stored results and the downloaded weights, so it replaces
+`model/mn10_teacher_<id>.pt` and the files in `plots/`. `git checkout -- B_T_<n>/plots` restores the stored outputs,
+and `bash scripts/download_weights.sh` restores the released weights. For a quick run, add
+`--max_clips 32 --epochs 1`, which writes files with the suffix `_smoke`.
 
-The mn10 teacher stops on NVIDIA Blackwell GPUs (compute capability 10.x and 12.x), where a reduction produced
-wrong values in our experiments. Use another GPU or `--device cpu` there.
+The mn10 teacher stops on NVIDIA Blackwell GPUs (compute capability 10.x and 12.x), because a reduction on these GPUs
+gave wrong values in our runs. On such a GPU, use `--device cpu` or another GPU.
 
-`notebooks/train_teacher.ipynb` runs the same commands on the Colab layout of the experiments: folders named after
-the code identifiers under `/content/drive/MyDrive/NewProject/codes/experiments/`, with KAMPA next to them.
+`notebooks/train_teacher.ipynb` runs the same commands on the Colab layout of the experiments, in which folders named
+after the code identifiers sit under `/content/drive/MyDrive/NewProject/codes/experiments/` next to KAMPA.
 
-To use retrained teachers in KAMPA, run KAMPA's `model/import_teachers.py --kind mn10 --source_root <this repository>`
-after creating the links.
+To use retrained teachers in KAMPA, create the links and run KAMPA's
+`model/import_teachers.py --kind mn10 --source_root <this repository>`.
 
 ## Code identifiers
 
-The code, file names and stored outputs use a working identifier for each teacher. It is passed as
-`--mark_version` and appears in names such as `dataset_index_<id>.csv`, `mn10_teacher_<id>.pt` and in KAMPA's
-teacher manifests.
+The code, the file names and the stored outputs use a working identifier for each teacher. The identifier is passed
+as `--mark_version` and appears in names such as `dataset_index_<id>.csv` and `mn10_teacher_<id>.pt` and in the
+teacher manifests of KAMPA.
 
 | Teacher | `<id>` |
 |---|---|
@@ -151,10 +152,10 @@ teacher manifests.
 
 ## License
 
-PolyForm Noncommercial License 1.0.0, see [LICENSE](LICENSE). The EfficientAT code under
-`B_T_<n>/third_party/efficientat/` keeps its MIT License. The audio collections have their own terms
+The code is released under the PolyForm Noncommercial License 1.0.0 ([LICENSE](LICENSE)). The EfficientAT code under
+`B_T_<n>/third_party/efficientat/` keeps its MIT License, and the audio collections have their own terms
 (see [`data/README.md`](data/README.md)).
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff).
+[CITATION.cff](CITATION.cff) gives the citation.
