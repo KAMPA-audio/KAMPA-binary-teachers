@@ -1,12 +1,12 @@
 # Data
 
-This repository contains no audio. The recordings come from the third-party collections below; obtain them from the
-original providers and rebuild the clips with the tools listed at the end of this page.
+The repository contains no audio. The recordings come from the third-party collections below, which have to be
+obtained from the original providers, and the tools listed at the end of this page rebuild the clips.
 
 ## Source collections
 
-Number of clips per teacher (train, validation and test together, augmented copies counted under the collection
-of the clip they were made from).
+The table gives the number of clips per teacher, with train, validation and test together and augmented copies
+counted under the collection of the clip they were made from.
 
 | Source (`source` column) | B_T_1 | B_T_2 | B_T_3 | B_T_4 | B_T_5 | B_T_6 | B_T_7 | B_T_8 | Original repository | License / terms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
@@ -29,7 +29,7 @@ Uses of the AI Hub data must state that it is a result of the project of the Nat
 
 ## `B_T_<n>/data/provenance.csv`
 
-One row per clip of the teacher (2,860 rows).
+The file has one row per clip of the teacher, 2,860 rows in total.
 
 | Column | Content |
 |---|---|
@@ -42,7 +42,7 @@ One row per clip of the teacher (2,860 rows).
 | `uploader` | Freesound uploader of FSD50K and Clotho clips picked from the collections' metadata |
 | `source_category` | Category of the recording in its collection (AI Hub category path in Korean, SINS activity, ESC-50 class, ...) |
 | `original_labels` | Labels the collection gives the recording |
-| `segment_start_sec`, `segment_end_sec` | Position of the 3 s cut in the original recording (original clips; not recorded for 107 FSD50K clips) |
+| `segment_start_sec`, `segment_end_sec` | Position of the 3 s cut in the original recording (original clips only, empty for 107 FSD50K clips) |
 | `augmentation`, `augmented_from`, `augmentation_active_ratio` | Density augmentation (`densify` or `sparsify`), the training clip it was made from, and the share of active signal after augmentation |
 | `license`, `url` | Per-clip license and page, where the clip was picked with them |
 | `duration_sec` ... `channels` | Signal statistics of the rebuilt clip: duration, active seconds, padding, RMS, peak, clipping, silence, DC offset, sample rate, channels |
@@ -60,7 +60,7 @@ One row per clip of the teacher (2,860 rows).
    These scripts were written for our local folder layout, so check the source paths at the top of each script
    before running it. Several of them also read and update a provenance workbook (`--provenance_path`, default
    `../data_provenance.xlsx`, which needs `openpyxl`). The workbook is `data/data_provenance.xlsx` of
-   [KAMPA](https://github.com/KAMPA-audio/KAMPA/tree/main/data), described in its `data/README.md`;
+   [KAMPA](https://github.com/KAMPA-audio/KAMPA/tree/main/data), described in its `data/README.md`, and
    `B_T_<n>/data/provenance.csv` is the per-teacher export of its current rows.
 3. Place the clips in `B_T_<n>/data/train/`, `B_T_<n>/data/val/` and `B_T_<n>/data/test/` and check each one against
    `sha256` in `B_T_<n>/data/provenance.csv` (or `B_T_<n>/data_release_*.json`).
