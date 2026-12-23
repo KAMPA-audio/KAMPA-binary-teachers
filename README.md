@@ -1,5 +1,7 @@
 # KAMPA binary teachers
 
+English | [한국어](README.ko.md)
+
 Training code, data lists, clip provenance and stored results of the eight binary teachers used by
 [KAMPA](https://github.com/KAMPA-audio/KAMPA). Each teacher decides whether a three-second, 16 kHz mono clip
 belongs to one named sound or to `others`. KAMPA keeps the eight teachers fixed and combines their scores into
@@ -82,7 +84,7 @@ The checkpoint with the highest pooled val AUC is kept. Training ran on Google C
 
 ## Setup
 
-Linux with bash, `curl` and `unzip`; the scripts create symbolic links, and the segment teacher calls `os.sync()`.
+Linux with bash, `curl` and `unzip`. The scripts create symbolic links, and the segment teacher calls `os.sync()`.
 Python 3.8, with versions pinned for local CPU runs (on macOS, drop the `+cpu` suffixes in `requirements.txt`).
 
 ```bash
@@ -144,10 +146,10 @@ notebook stops at its index check.
 Training writes to the same file names as the stored results and the downloaded weights: it replaces
 `model/mn10_teacher_<id>.pt`, `model/best_teacher_*_<id>.pth` and the files in `plots/`. `git checkout -- B_T_<n>/plots`
 restores the stored outputs and `bash scripts/download_weights.sh` the released weights. For a quick run of the mn10
-teacher, add `--max_clips 32 --epochs 1`; its files carry the suffix `_smoke`.
+teacher, add `--max_clips 32 --epochs 1`. Its files carry the suffix `_smoke`.
 
 The mn10 teacher stops on NVIDIA Blackwell GPUs (compute capability 10.x and 12.x), where a reduction produced
-wrong values in our experiments; use another GPU or `--device cpu`. The segment teacher loads the sentence encoder
+wrong values in our experiments. Use another GPU or `--device cpu` there. The segment teacher loads the sentence encoder
 `all-MiniLM-L6-v2` from the Hugging Face Hub on first use.
 
 `notebooks/train_teacher.ipynb` runs the same commands on the Colab layout of the experiments: folders named after
