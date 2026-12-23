@@ -24,12 +24,8 @@ Su Jin Ahn, Haeng Woon Kim, Ji Su Park (manuscript in preparation)
 
 In file names and index files the class `speech` appears as `talking`.
 
-Each teacher has two versions:
-
-- mn10 teacher: EfficientAT mn10 (AudioSet pre-trained) with a binary head, fed the whole 3 s clip. KAMPA uses
-  these teachers. Training code: `teacher_mn10/`.
-- Segment teacher (B0): scores five 1.01 s segments of the clip and averages their probabilities. KAMPA's
-  teacher gate compares the mn10 teachers against it. Training code: `model/run_teachers.py --recipe run3`.
+Each teacher is EfficientAT mn10 (AudioSet pre-trained) with a binary head and sees the whole 3 s clip. The
+training code is in `teacher_mn10/`.
 
 ## Results
 
@@ -37,27 +33,23 @@ Validation split of each teacher (430 clips), decision threshold 0.5. Precision,
 over the two classes. "Pooled val AUC" scores the teacher's own validation set together with the 1,505 validation
 target clips of the other seven teachers, all counted as `others`.
 
-| Teacher | Target | mn10 Accuracy | mn10 Macro Precision | mn10 Macro Recall | mn10 Macro F1 | Pooled val AUC | B0 Accuracy | B0 Macro Precision | B0 Macro Recall | B0 Macro F1 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| B_T_1 | heavy_impact | 0.9721 | 0.9725 | 0.9721 | 0.9721 | 0.9989 | 0.9814 | 0.9816 | 0.9814 | 0.9814 |
-| B_T_2 | dragging | 0.9395 | 0.9451 | 0.9395 | 0.9393 | 0.9915 | 0.9093 | 0.9097 | 0.9093 | 0.9093 |
-| B_T_3 | construction | 0.9698 | 0.9699 | 0.9698 | 0.9698 | 0.9985 | 0.9558 | 0.9563 | 0.9558 | 0.9558 |
-| B_T_4 | machine_noise | 0.9442 | 0.9461 | 0.9442 | 0.9441 | 0.9871 | 0.8977 | 0.8980 | 0.8977 | 0.8977 |
-| B_T_5 | speech | 0.8744 | 0.8958 | 0.8744 | 0.8727 | 0.9926 | 0.8791 | 0.8900 | 0.8791 | 0.8782 |
-| B_T_6 | water_toilet | 0.9837 | 0.9840 | 0.9837 | 0.9837 | 0.9996 | 0.9651 | 0.9654 | 0.9651 | 0.9651 |
-| B_T_7 | water_shower | 0.9907 | 0.9907 | 0.9907 | 0.9907 | 0.9992 | 0.9651 | 0.9663 | 0.9651 | 0.9651 |
-| B_T_8 | dog_bark | 0.9698 | 0.9698 | 0.9698 | 0.9698 | 0.9945 | 0.9512 | 0.9523 | 0.9512 | 0.9511 |
+| Teacher | Target | Accuracy | Macro Precision | Macro Recall | Macro F1 | Pooled val AUC |
+|---|---|---|---|---|---|---|
+| B_T_1 | heavy_impact | 0.9721 | 0.9725 | 0.9721 | 0.9721 | 0.9989 |
+| B_T_2 | dragging | 0.9395 | 0.9451 | 0.9395 | 0.9393 | 0.9915 |
+| B_T_3 | construction | 0.9698 | 0.9699 | 0.9698 | 0.9698 | 0.9985 |
+| B_T_4 | machine_noise | 0.9442 | 0.9461 | 0.9442 | 0.9441 | 0.9871 |
+| B_T_5 | speech | 0.8744 | 0.8958 | 0.8744 | 0.8727 | 0.9926 |
+| B_T_6 | water_toilet | 0.9837 | 0.9840 | 0.9837 | 0.9837 | 0.9996 |
+| B_T_7 | water_shower | 0.9907 | 0.9907 | 0.9907 | 0.9907 | 0.9992 |
+| B_T_8 | dog_bark | 0.9698 | 0.9698 | 0.9698 | 0.9698 | 0.9945 |
 
-Each value comes from the files the run wrote: `B_T_<n>/plots/mn10_teacher_eval_*.json` (mn10 teacher) and the
-closing JSON block of `B_T_<n>/logFiles/b0_teacher_*.log` (segment teacher).
-[`results/teacher_summary.csv`](results/teacher_summary.csv) adds clip counts, the epoch kept, the gate verdict,
-the mean share of other teachers' validation targets that each mn10 teacher claims as its own sound, and the SHA-256
-of the index file each run used. The gate verdict is a pass when the mn10 teacher's accuracy on its 2,000 training
-clips, scored without SpecAugment, reaches a fixed reference measured on the same clips with an earlier segment
-teacher (`REF_RUN3_TRAIN_ACC` in `teacher_mn10/evaluate.py`), and re-estimating BatchNorm statistics changes its
-validation accuracy by at most 0.02.
+Each value comes from `B_T_<n>/plots/mn10_teacher_eval_*.json`, written by the run.
+[`results/teacher_summary.csv`](results/teacher_summary.csv) adds clip counts, the epoch kept, the mean share of
+other teachers' validation targets that each teacher claims as its own sound, and the SHA-256 of the index file each
+run used.
 
-### Training setup (mn10 teacher)
+### Training setup
 
 Adam, learning rate 1e-4, weight decay 1e-4, 16 clips per batch, ReduceLROnPlateau (factor 0.5, patience 3),
 early stopping after 10 epochs without improvement of the validation loss, at most 80 epochs, SpecAugment, seed 42.
@@ -68,23 +60,20 @@ The checkpoint with the highest pooled val AUC is kept. Training ran on Google C
 
 | Path | Content |
 |---|---|
-| `B_T_<n>/teacher_mn10/` | mn10 teacher: data loading, model, training loop, evaluation and gate verdict |
-| `B_T_<n>/model/`, `vild/`, `shared_vild/`, `utils/` | Segment teacher (B0): `model/run_teachers.py` runs `model/teacher_train.py` and `model/eval_teacher.py`; the other folders hold the model, parser and configuration code |
-| `B_T_<n>/model/run_all.py`, `train.py`, `student_train_distillation.py`, `extraction/` | An earlier student pipeline kept with the code. Its first step (`preprocessing/fix_audio_length.py`) rewrites the audio files in place, which changes their SHA-256 |
+| `B_T_<n>/teacher_mn10/` | Teacher training code: data loading, model, training loop and evaluation |
 | `B_T_<n>/preprocessing/` | Tools that cut, augment, index and check the teacher's clips |
 | `B_T_<n>/third_party/efficientat/` | EfficientAT mn10 model code (MIT License, see its LICENSE) |
-| `B_T_<n>/tests/` | Learning-free checks of helper functions in `model/teacher_train.py` (`python tests/verify_teacher_contract.py`) |
-| `B_T_<n>/notebooks/train_teacher.ipynb` | Colab runbook that trains both versions (Korean comments) |
+| `B_T_<n>/notebooks/train_teacher.ipynb` | Colab runbook of the teacher training (Korean comments) |
 | `B_T_<n>/dataset_index_*.csv` | Index file read by the code: `path,label` |
 | `B_T_<n>/data_release_*.json` | SHA-256 of every audio clip of the teacher |
 | `B_T_<n>/data/provenance.csv` | One row per clip: source collection, original recording, cut position, augmentation, signal statistics, SHA-256 |
 | `B_T_<n>/plots/`, `B_T_<n>/logFiles/` | Stored outputs of the runs behind the results above |
 | `results/` | Summary table of the eight teachers |
-| `scripts/` | `download_weights.sh`, `link_code_names.sh`, `set_data_root.py` |
+| `scripts/` | `download_weights.sh`, `link_code_names.sh` |
 
 ## Setup
 
-Linux with bash, `curl` and `unzip`. The scripts create symbolic links, and the segment teacher calls `os.sync()`.
+Linux with bash, `curl` and `unzip`. The scripts create symbolic links.
 Python 3.8, with versions pinned for local CPU runs (on macOS, drop the `+cpu` suffixes in `requirements.txt`).
 
 ```bash
@@ -96,8 +85,7 @@ python -m venv .venv
 ## Weights
 
 The trained teachers are published with KAMPA
-([Release v1.0.0](https://github.com/KAMPA-audio/KAMPA/releases/tag/v1.0.0)): the eight mn10 teachers and the
-16 files of the segment teachers.
+([Release v1.0.0](https://github.com/KAMPA-audio/KAMPA/releases/tag/v1.0.0)).
 
 ```bash
 bash scripts/download_weights.sh
@@ -127,34 +115,19 @@ Then, from a teacher folder, with `<id>` taken from the table below:
 ```bash
 cd B_T_1
 python -m teacher_mn10.train_teacher --mark_version <id> --overfit_check 64   # small-batch overfit check before training
-python -m teacher_mn10.train_teacher --mark_version <id>                      # mn10 teacher, then the gate verdict
-python model/run_teachers.py --mark_version <id> --recipe run3                # segment teacher (B0)
+python -m teacher_mn10.train_teacher --mark_version <id>                      # training, then evaluation
 ```
-
-The segment teacher opens the paths in the index files as written, and these start with the Colab location used
-for the experiments (`/content/drive/MyDrive/NewProject/codes/experiments/<folder>/data/...`). Outside that layout,
-point them at this repository before training the segment teacher:
-
-```bash
-python scripts/set_data_root.py    # rewrites B_T_<n>/dataset_index_*.csv; git checkout restores them
-```
-
-The SHA-256 of the index file is part of each run's provenance. After this rewrite, newly trained teachers (mn10 and
-B0) record a `dataset_index_sha256` that differs from `results/teacher_summary.csv` and `data_release_*.json`, and the
-notebook stops at its index check.
 
 Training writes to the same file names as the stored results and the downloaded weights: it replaces
-`model/mn10_teacher_<id>.pt`, `model/best_teacher_*_<id>.pth` and the files in `plots/`. `git checkout -- B_T_<n>/plots`
+`model/mn10_teacher_<id>.pt` and the files in `plots/`. `git checkout -- B_T_<n>/plots`
 restores the stored outputs and `bash scripts/download_weights.sh` the released weights. For a quick run of the mn10
 teacher, add `--max_clips 32 --epochs 1`. Its files carry the suffix `_smoke`.
 
 The mn10 teacher stops on NVIDIA Blackwell GPUs (compute capability 10.x and 12.x), where a reduction produced
-wrong values in our experiments. Use another GPU or `--device cpu` there. The segment teacher loads the sentence encoder
-`all-MiniLM-L6-v2` from the Hugging Face Hub on first use.
+wrong values in our experiments. Use another GPU or `--device cpu` there.
 
 `notebooks/train_teacher.ipynb` runs the same commands on the Colab layout of the experiments: folders named after
-the code identifiers under `/content/drive/MyDrive/NewProject/codes/experiments/`, with KAMPA next to them and a
-Hugging Face cache in `/content/drive/MyDrive/NewProject/hf_cache/`.
+the code identifiers under `/content/drive/MyDrive/NewProject/codes/experiments/`, with KAMPA next to them.
 
 To use retrained teachers in KAMPA, run KAMPA's `model/import_teachers.py --kind mn10 --source_root <this repository>`
 after creating the links.
