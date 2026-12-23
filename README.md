@@ -63,7 +63,7 @@ Training ran on Google Colab with an NVIDIA L4 GPU (Python 3.13, PyTorch 2.11).
 | `B_T_<n>/teacher_mn10/` | Teacher training code for data loading, the model, the training loop and evaluation |
 | `B_T_<n>/preprocessing/` | Tools that cut, augment, index and check the teacher's clips |
 | `B_T_<n>/third_party/efficientat/` | EfficientAT mn10 model code (MIT License, see its LICENSE) |
-| `B_T_<n>/notebooks/train_teacher.ipynb` | Colab runbook of the teacher training, with Korean comments |
+| `B_T_<n>/notebooks/train_teacher.ipynb`, `train_teacher_en.ipynb` | Colab runbook of the teacher training in Korean and English |
 | `B_T_<n>/dataset_index_*.csv` | Index file read by the code, with the columns `path,label` |
 | `B_T_<n>/data_release_*.json` | SHA-256 of each audio clip of the teacher |
 | `B_T_<n>/data/provenance.csv` | One row per clip with the source collection, original recording, cut position, augmentation, signal statistics and SHA-256 |
@@ -127,7 +127,8 @@ and `bash scripts/download_weights.sh` restores the released weights. For a quic
 The mn10 teacher stops on NVIDIA Blackwell GPUs (compute capability 10.x and 12.x), because a reduction on these GPUs
 gave wrong values in our runs. On such a GPU, use `--device cpu` or another GPU.
 
-`notebooks/train_teacher.ipynb` runs the same commands on the Colab layout of the experiments, in which folders named
+`notebooks/train_teacher.ipynb` and its English version `notebooks/train_teacher_en.ipynb` run the same commands on the
+Colab layout of the experiments, in which folders named
 after the code identifiers sit under `/content/drive/MyDrive/NewProject/codes/experiments/` next to KAMPA.
 
 To use retrained teachers in KAMPA, create the links and run KAMPA's

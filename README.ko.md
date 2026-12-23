@@ -59,7 +59,7 @@ SpecAugment, 시드 42를 썼다. 학습은 검증 손실이 10에폭 동안 나
 | `B_T_<n>/teacher_mn10/` | 데이터 읽기, 모델, 학습 루프, 평가를 담은 교사 학습 코드 |
 | `B_T_<n>/preprocessing/` | 교사 클립을 자르고, 증강하고, 목록을 만들고, 검사하는 도구 |
 | `B_T_<n>/third_party/efficientat/` | EfficientAT mn10 모델 코드(MIT License, 해당 폴더의 LICENSE 참고) |
-| `B_T_<n>/notebooks/train_teacher.ipynb` | 교사 학습 Colab 실행 기록(한국어 주석) |
+| `B_T_<n>/notebooks/train_teacher.ipynb`, `train_teacher_en.ipynb` | 교사 학습 Colab 실행 기록의 국문판과 영문판 |
 | `B_T_<n>/dataset_index_*.csv` | 코드가 읽는 목록 파일이며 열은 `path,label`이다 |
 | `B_T_<n>/data_release_*.json` | 교사의 오디오 클립마다의 SHA-256 |
 | `B_T_<n>/data/provenance.csv` | 클립마다 한 행이며 출처 모음, 원본 녹음, 자른 위치, 증강, 신호 통계, SHA-256을 적었다 |
@@ -119,7 +119,7 @@ python -m teacher_mn10.train_teacher --mark_version <id>                      # 
 mn10 교사는 NVIDIA Blackwell GPU(compute capability 10.x, 12.x)에서 멈춘다. 우리 실행에서 이 GPU의 한 집계 연산이 틀린
 값을 냈기 때문이다. 이런 GPU에서는 `--device cpu`나 다른 GPU를 쓴다.
 
-`notebooks/train_teacher.ipynb`는 같은 명령을 실험의 Colab 구성에서 실행한다. 이 구성에서는 코드 식별자로 이름 붙인
+`notebooks/train_teacher.ipynb`와 영문판 `notebooks/train_teacher_en.ipynb`는 같은 명령을 실험의 Colab 구성에서 실행한다. 이 구성에서는 코드 식별자로 이름 붙인
 폴더가 `/content/drive/MyDrive/NewProject/codes/experiments/` 아래에 KAMPA와 나란히 있다.
 
 다시 학습한 교사를 KAMPA에서 쓰려면 링크를 만든 뒤 KAMPA의
